@@ -1,0 +1,30 @@
+# Keep the build context small and avoid copying host build output into the image
+target/
+
+.git/
+.github/
+.gitignore
+
+# Maven wrapper is not needed inside the image (the build stage uses the maven image)
+.mvn/
+mvnw
+mvnw.cmd
+
+# Docs and local noise
+*.md
+!README.md
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+.idea/
+*.iml
+.vscode/
+.settings/
+*.classpath
+*.project
+
+*.log
+hs_err_pid*.log
+replay_pid*.log
+.DS_Store

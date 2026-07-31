@@ -1,0 +1,9 @@
+# Normalise line endings so the project builds the same on Windows, Linux and macOS.
+* text=auto eol=lf
+
+# mvnw is run by /bin/sh - CRLF would break the shebang on Linux/macOS
+mvnw text eol=lf
+
+# Windows scripts must keep CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf

@@ -1,0 +1,20 @@
+services:
+  expense-tracker-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: expense-tracker-api:latest
+    container_name: expense-tracker-api
+    ports:
+      # host:container — change the left side to serve on a different host port
+      - "8080:8080"
+    environment:
+      PORT: 8080
+      JAVA_OPTS: "-XX:MaxRAMPercentage=75.0"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped

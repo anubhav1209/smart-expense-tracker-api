@@ -1,0 +1,22 @@
+# Build output
+target/
+*.class
+*.jar
+!.mvn/wrapper/*.jar
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+*.classpath
+*.project
+.settings/
+
+# JVM crash dumps
+hs_err_pid*.log
+replay_pid*.log
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
